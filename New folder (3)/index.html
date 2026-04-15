@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>User Dashboard</h1>
+    </br>   <input type="text" id="searchInput" placeholder="Search by name...">    
+    <button id="loadBtn">Load Users</button>
+    
+    <!-- Loading message (hidden by default) -->
+    <div id="loading" class="hidden">Loading...</div>
+    
+    <!-- Error message (hidden by default) -->
+    <div id="error" class="hidden"></div>
+    
+    <!-- Where users will appear -->
+    <div id="usersContainer"></div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
+ <!-- reflection
+
+1. What does await do? Why do we need it?
+
+await is used in asynchronous programming to pause the execution of a function until a Promise (or some other asynchronous task) resolves. It’s typically used in functions that are marked as async.
+
+Purpose: It allows us to write asynchronous code that looks and behaves more like synchronous code, making it easier to read and understand. Without await, you would need to use callbacks or .then() chains, which can quickly get messy in complex scenarios.
+
+Here’s a simple example:
+
+async function fetchData() {
+const data = await fetch('https://api.example.com');
+const jsonData = await data.json();
+console.log(jsonData);
+}
+
+Without await, you'd have to use .then() for each asynchronous operation, which can lead to nested code that is harder to follow.
+
+Why do we need await?
+
+Without await, an asynchronous function would not pause its execution. It would move to the next line of code without waiting for the asynchronous task (like a network request or a timer) to finish, possibly causing errors if you try to use the result of the task before it’s ready.
+
+For example:
+
+async function fetchData() {
+const data = fetch('https://api.example.com'); // This won't wait for the API call to finish!
+const jsonData = await data.json(); // This will error because data isn't fully loaded
+}
+
+The await ensures that the function pauses at that point and doesn't continue until the result is returned.
+
+2. What happens if the API is down? How does our code handle that?
+
+If the API is down, we would typically handle that by adding error-handling logic, like try...catch blocks, to prevent the application from crashing and to handle the error gracefully. In the case of a network failure, the fetch() call would reject the Promise it returns, and we could catch that error.
+
+Example:
+
+async function fetchData() {
+try {
+const response = await fetch('https://api.example.com');
+
+if (!response.ok) { // If the response status is not OK (e.g., 500, 404)
+throw new Error('API is down or something went wrong!');
+}
+
+const data = await response.json();
+console.log(data);
+
+} catch (error) {
+console.error('Error fetching data:', error);
+}
+}
+
+In this example:
+
+If the API is down or something goes wrong (like a timeout, or a non-2xx status), we catch the error and log it.
+This prevents the app from crashing and lets you handle the error, perhaps by showing a user-friendly message or retrying the request.
+
+3. What's the difference between try and catch?
+
+try and catch are used together in error handling. The try block is where you put code that might throw an error, and the catch block is where you handle that error if it occurs.
+
+try: This is where you put the code that could potentially throw an error. If everything in the try block runs successfully, the catch block is skipped.
+catch: If an error occurs in the try block, the catch block will execute. It catches any errors that happen in the try block and lets you handle them, often logging them or providing a fallback.
+
+Here’s an example:
+
+try {
+const result = riskyFunction(); // This might throw an error
+console.log(result);
+} catch (error) {
+console.error('Something went wrong:', error); // If an error happens, this block will run
+}
+
+In this example:
+
+If riskyFunction() throws an error, the program won't crash. Instead, the catch block will handle the error and log it.
+If riskyFunction() runs without issue, the catch block is skipped.
+
+In summary:
+
+try is for risky code that might fail.
+catch is for handling failures if they occur.  -->
